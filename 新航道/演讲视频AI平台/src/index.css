@@ -1,0 +1,144 @@
+/* Astryx 样式引入（顺序即层叠顺序，勿调整）：
+   reset.css (@layer reset) → astryx.css (@layer astryx-base)
+   主题 token 由 App.tsx 的 <Theme> provider 运行时注入（@layer astryx-theme）。 */
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+
+/* ===== 页面级标准（对齐在线辅导平台小清新风格） =====
+   顶栏 64px 白底 + 下边线；教师/管理端左侧 200px 导航；
+   内容区最大 1100px；卡片白底 12px 圆角（由 boya 主题提供）。 */
+body {
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+}
+
+/* ---- 学生端登录页：左品牌区 + 右登录卡片 ---- */
+.login-split {
+  display: flex;
+  min-height: 100vh;
+}
+.login-brand {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--spacing-12);
+  background: var(--color-accent-muted);
+  border-right: 1px solid var(--color-border);
+}
+.login-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-8);
+}
+@media (max-width: 768px) {
+  .login-split {
+    flex-direction: column;
+  }
+  .login-brand {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-8);
+  }
+}
+
+/* 短信验证码行：输入框弹性占满，按钮不压缩不裁剪 */
+.sms-row {
+  display: flex;
+  gap: var(--spacing-3);
+  align-items: flex-end;
+}
+.sms-row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.sms-row > :last-child {
+  flex-shrink: 0;
+}
+
+/* ---- 后台外壳：左侧 200px 导航 + 右内容区 ---- */
+.side-shell {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 65px);
+}
+.side-nav {
+  width: 200px;
+  flex-shrink: 0;
+  background: var(--color-background-surface);
+  border-right: 1px solid var(--color-border);
+  padding: var(--spacing-3) var(--spacing-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.side-nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+.side-nav-item:hover {
+  background: var(--color-accent-muted);
+  color: var(--color-text-accent);
+}
+.side-nav-item.active {
+  background: var(--color-accent-muted);
+  color: var(--color-text-accent);
+  font-weight: 600;
+}
+.side-main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-6);
+}
+@media (max-width: 768px) {
+  .side-shell {
+    flex-direction: column;
+  }
+  .side-nav {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+/* ---- 播放器 ---- */
+.demo-video {
+  width: 100%;
+  border-radius: var(--radius-element, 10px);
+  background: var(--color-background-muted);
+}
+
+/* 表格内嵌小视频（学生端报告列表） */
+.cell-video {
+  width: 160px;
+  border-radius: var(--radius-element, 10px);
+  background: var(--color-background-muted);
+  display: block;
+}
+
+/* ---- 教师批改页双栏 ---- */
+.grading-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 5fr) minmax(420px, 7fr);
+  gap: var(--spacing-5);
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .grading-grid {
+    grid-template-columns: 1fr;
+  }
+}
