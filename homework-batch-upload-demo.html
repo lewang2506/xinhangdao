@@ -135,7 +135,7 @@
   /* 页码范围（仅 PDF） */
   .page-range{ margin-top:10px; display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--text2); }
   .pr-item{ display:flex; align-items:center; gap:6px; cursor:pointer; }
-  .pr-item input[type=radio]{ accent-color:var(--green); }
+  .pr-item input[type=radio], .pr-item input[type=checkbox]{ accent-color:var(--green); }
   .pr-input{ width:52px; border:1px solid var(--border); border-radius:4px; padding:4px 6px; font-size:13px; text-align:center; }
   .pr-input:focus{ border-color:var(--green); outline:none; }
   .range-err{ color:var(--red); font-size:12px; margin-top:6px; display:none; }
@@ -305,17 +305,23 @@
     </div>
     <div class="up-slot">
       <div class="t">答案与批改依据 <span class="opt">（选填）· 学生作答完成后才可见</span></div>
-      <div class="up-btns">
-        <button class="btn btn-green" onclick="pickLocal('a')">⬆ 上传本地文件</button>
-        <button class="btn btn-plain" onclick="pickNetdisk('a')">☁ 从教学网盘选择</button>
+      <label class="pr-item" style="margin-bottom:10px;">
+        <input type="checkbox" id="ansInQ" onchange="toggleAnsInQ(this.checked)"> 题目文件中已包含答案
+      </label>
+      <div id="ansUpload">
+        <div class="up-btns">
+          <button class="btn btn-green" onclick="pickLocal('a')">⬆ 上传本地文件</button>
+          <button class="btn btn-plain" onclick="pickNetdisk('a')">☁ 从教学网盘选择</button>
+        </div>
+        <div id="fileA"><span class="file-pill">📄 P1期末复习卷-答案.pdf<span class="x" onclick="clearFile('a')">✕</span></span></div>
+        <div class="page-range" id="rangeA">
+          <label class="pr-item"><input type="radio" name="modeA" value="all" checked onchange="setMode('a','all')"> 全部页（共 <span id="pagesA">8</span> 页）</label>
+          <label class="pr-item"><input type="radio" name="modeA" value="range" onchange="setMode('a','range')"> 指定页码：第 <input class="pr-input" id="fromA" type="text" inputmode="numeric" oninput="onRangeInput('a')"> – <input class="pr-input" id="toA" type="text" inputmode="numeric" oninput="onRangeInput('a')"> 页</label>
+        </div>
+        <div class="range-err" id="errA"></div>
+        <div class="hint">与题目同一次上传，AI 拆分后按题号自动匹配到每道题。</div>
       </div>
-      <div id="fileA"><span class="file-pill">📄 P1期末复习卷-答案.pdf<span class="x" onclick="clearFile('a')">✕</span></span></div>
-      <div class="page-range" id="rangeA">
-        <label class="pr-item"><input type="radio" name="modeA" value="all" checked onchange="setMode('a','all')"> 全部页（共 <span id="pagesA">8</span> 页）</label>
-        <label class="pr-item"><input type="radio" name="modeA" value="range" onchange="setMode('a','range')"> 指定页码：第 <input class="pr-input" id="fromA" type="text" inputmode="numeric" oninput="onRangeInput('a')"> – <input class="pr-input" id="toA" type="text" inputmode="numeric" oninput="onRangeInput('a')"> 页</label>
-      </div>
-      <div class="range-err" id="errA"></div>
-      <div class="hint">与题目同一次上传，AI 拆分后按题号自动匹配到每道题。</div>
+      <div class="hint" id="ansInQHint" style="display:none;">AI 拆分题目时一并识别其中的答案，按题号自动匹配到每道题；页码范围与题目文件一致。</div>
     </div>
     <input type="file" id="fiQ" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="onLocalFile('q',this)">
     <input type="file" id="fiA" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="onLocalFile('a',this)">
@@ -476,6 +482,13 @@ function pickNetdisk(type){
 }
 function clearFile(type){ files[type] = null; renderSlot(type); }
 
+/* 答案与题目同文件：勾选后隐藏答案上传区，AI 拆题时一并拆出答案 */
+function toggleAnsInQ(on){
+  document.getElementById('ansUpload').style.display = on ? 'none' : 'block';
+  document.getElementById('ansInQHint').style.display = on ? 'block' : 'none';
+  if(on){ files.a = null; renderSlot('a'); }
+}
+
 function renderSlot(type){
   const f = files[type], T = type.toUpperCase();
   document.getElementById('file'+T).innerHTML = f
@@ -601,7 +614,11 @@ function finish(sc){
     document.getElementById('warnBar').style.display='flex';
   }
   render();
-  showToast(`已从「${files.q.name}」识别 ${finalQ} 题，答案 ${finalA} 份`);
+  if(document.getElementById('ansInQ').checked){
+    showToast(`已从「${files.q.name}」识别 ${finalQ} 题，并从题目中拆出答案 ${finalA} 份`);
+  } else {
+    showToast(`已从「${files.q.name}」识别 ${finalQ} 题，答案 ${finalA} 份`);
+  }
   if(qCount > 20) document.getElementById('warnBar').scrollIntoView({behavior:'smooth', block:'center'});
 }
 
