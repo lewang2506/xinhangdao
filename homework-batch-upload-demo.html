@@ -301,7 +301,7 @@
         <label class="pr-item"><input type="radio" name="modeQ" value="range" onchange="setMode('q','range')"> 指定页码：第 <input class="pr-input" id="fromQ" type="text" inputmode="numeric" oninput="onRangeInput('q')"> – <input class="pr-input" id="toQ" type="text" inputmode="numeric" oninput="onRangeInput('q')"> 页</label>
       </div>
       <div class="range-err" id="errQ"></div>
-      <div class="hint">支持 PDF / JPG / PNG，单个文件 ≤20MB；每次拆分 ≤20 页，超过 20 页的 PDF 可指定页码范围。AI 将按大题拆分为独立题目。</div>
+      <div class="hint">支持 PDF / JPG / PNG，单个文件 ≤20MB；每次拆分 ≤20 页。</div>
     </div>
     <div class="up-slot">
       <div class="t">答案与批改依据 <span class="opt">（选填）· 学生作答完成后才可见</span></div>
@@ -319,7 +319,6 @@
           <label class="pr-item"><input type="radio" name="modeA" value="range" onchange="setMode('a','range')"> 指定页码：第 <input class="pr-input" id="fromA" type="text" inputmode="numeric" oninput="onRangeInput('a')"> – <input class="pr-input" id="toA" type="text" inputmode="numeric" oninput="onRangeInput('a')"> 页</label>
         </div>
         <div class="range-err" id="errA"></div>
-        <div class="hint">与题目同一次上传，AI 拆分后按题号自动匹配到每道题。</div>
       </div>
       <div class="hint" id="ansInQHint" style="display:none;">AI 拆分题目时一并识别其中的答案，按题号自动匹配到每道题；页码范围与题目文件一致。</div>
     </div>
